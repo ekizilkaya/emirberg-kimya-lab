@@ -57,6 +57,7 @@ export const tr = {
       vucut: 'Vücudumda',
       isiyan: 'Işıyanlar',
       'insan-yapimi': 'İnsan yapımı',
+      'dogum-yeri': 'Doğum yeri',
     } as Record<string, string>,
     lensDesc: {
       aileler: 'Aynı renkteki elementler aynı ailedendir ve benzer davranır.',
@@ -65,6 +66,14 @@ export const tr = {
       vucut: 'Parlak olanlar vücudunun ana malzemeleri, yarı parlaklar eser miktarda bulunur.',
       isiyan: 'Radyoaktif elementler: çekirdekleri yerinde duramaz.',
       'insan-yapimi': 'Doğada yok denecek kadar az; çoğu laboratuvarda üretildi.',
+      'dogum-yeri': 'Elementler nerede üretildi? Vücudundaki karbon ve oksijen, bir zamanlar bir yıldızın içindeydi!',
+    } as Record<string, string>,
+    birthplace: {
+      'buyuk-patlama': 'Büyük Patlama: evrenin ilk dakikaları',
+      'kozmik-isin': 'Kozmik ışınlar: ağır atomları parçalar',
+      yildiz: 'Yıldızların içi: karbondan demire',
+      supernova: 'Süpernovalar ve çarpışan nötron yıldızları',
+      laboratuvar: 'Laboratuvar: insan yapımı',
     } as Record<string, string>,
     bodyMain: 'Ana malzeme',
     bodyTrace: 'Eser miktarda',

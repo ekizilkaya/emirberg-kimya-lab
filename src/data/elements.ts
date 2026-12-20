@@ -2,6 +2,9 @@ import { familyOf, type FamilyId } from './families';
 
 export type Phase = 'kati' | 'sivi' | 'gaz' | 'bilinmiyor';
 
+/** Elementin evrende asıl üretildiği yer ("Doğum yeri" gözlüğü) */
+export type Birthplace = 'buyuk-patlama' | 'kozmik-isin' | 'yildiz' | 'supernova' | 'laboratuvar';
+
 export interface NameOrigin {
   kind: 'yer' | 'kisi' | 'gok-cismi';
   textTr: string;
@@ -26,6 +29,7 @@ export interface ElementData {
   sublimes: boolean;
   radioactive: boolean;
   synthetic: boolean;
+  birthplace: Birthplace;
   nameOrigin?: NameOrigin;
 }
 
@@ -236,6 +240,15 @@ function position(z: number): { group: number | null; period: number; x: number;
 const isRadioactive = (z: number) => z === 43 || z === 61 || z >= 84;
 const isSynthetic = (z: number) => z === 43 || z === 61 || z >= 93;
 
+/** Sadeleştirilmiş basamaklar: H–He · Li–B · demire (26) kadar · demirden sonrası; istisnalar NOTLAR.md'de */
+function birthplaceOf(z: number): Birthplace {
+  if (isSynthetic(z)) return 'laboratuvar';
+  if (z <= 2) return 'buyuk-patlama';
+  if (z <= 5) return 'kozmik-isin';
+  if (z <= 26) return 'yildiz';
+  return 'supernova';
+}
+
 export const ELEMENTS: ElementData[] = ROWS.map(([z, symbol, nameTr, nameEn, atomicMass, meltC, boilC]) => {
   const pos = position(z);
   return {
@@ -254,6 +267,7 @@ export const ELEMENTS: ElementData[] = ROWS.map(([z, symbol, nameTr, nameEn, ato
     sublimes: SUBLIMES.has(z),
     radioactive: isRadioactive(z),
     synthetic: isSynthetic(z),
+    birthplace: birthplaceOf(z),
     nameOrigin: NAME_ORIGINS[z],
   };
 });

@@ -12,7 +12,7 @@ import { tr } from '../../i18n/tr';
 import { emit, useStore } from '../../state/store';
 import { isTyping } from '../../app/Shell';
 import { ElementCard } from './ElementCard';
-import { LENSES, PHASE_COLORS, cellLook } from './lenses';
+import { BIRTHPLACES, LENSES, PHASE_COLORS, cellLook } from './lenses';
 import './table.css';
 
 function matches(el: ElementData, q: string): boolean {
@@ -333,6 +333,13 @@ function Legend({ lens }: { lens: LensId }) {
             <i style={{ background: '#ffd43b' }} /> 🏭 {tr.table.synthetic}
           </span>
         )}
+        {lens === 'dogum-yeri' &&
+          BIRTHPLACES.map((b) => (
+            <span key={b.id} className="legend-item">
+              <i style={{ background: b.color }} />
+              {b.icon} {tr.table.birthplace[b.id]}
+            </span>
+          ))}
       </div>
     </div>
   );

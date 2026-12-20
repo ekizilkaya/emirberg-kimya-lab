@@ -54,6 +54,15 @@ describe('elementler', () => {
   it('her aile en az bir üyeye sahip', () => {
     for (const f of FAMILY_ORDER) expect(ELEMENTS.some((e) => e.family === f)).toBe(true);
   });
+  it('doğum yerleri: H–He, Li–B, demire kadar, demirden sonra, insan yapımı', () => {
+    const born = (b: string) => ELEMENTS.filter((e) => e.birthplace === b).map((e) => e.z);
+    expect(born('buyuk-patlama')).toEqual([1, 2]);
+    expect(born('kozmik-isin')).toEqual([3, 4, 5]);
+    expect(born('yildiz')).toEqual(Array.from({ length: 21 }, (_, i) => i + 6));
+    expect(born('supernova')[0]).toBe(27);
+    expect(born('supernova').at(-1)).toBe(92);
+    expect(born('laboratuvar')).toEqual(ELEMENTS.filter((e) => e.synthetic).map((e) => e.z));
+  });
   it('ad kökenleri geçerli elementlere ait', () => {
     for (const z of Object.keys(NAME_ORIGINS)) expect(findElement(Number(z))).toBeDefined();
   });

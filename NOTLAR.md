@@ -27,6 +27,10 @@ SPEC.md'den sapmalar, spec'in boş bıraktığı yerlerde alınan kararlar ve do
 10. **Alışveriş (iyonik) bağı:** Atomların köşesinde yük rozeti gösterilir (ör. Mg²⁺/O²⁻, CaCO₃'te Ca²⁺ ve iki O⁻).
 11. **Hâl değişimi:** Kaydırıcı bir anda katıdan gaza atlarsa (süblimleşmeyen element) önce erime, sonra kaynama olayı yayınlanır; böylece Galyum'u hızla ısıtmak da "eridi" sayılır.
 12. **Atom çizimi** az katmanlı atomlarda otomatik yakınlaşır (hidrojen küçücük kalmasın diye).
+13. **"Doğum yeri" gözlüğü** (spec'te yoktu, sonradan eklendi) elementleri üretildikleri yere göre boyar: H–He Büyük Patlama, 3–5 kozmik ışınlar, 6–26 yıldızlar, 27–92 süpernovalar ve nötron yıldızı çarpışmaları, "insan yapımı" sayılanlar (43, 61, 93–118) laboratuvar. Bu bilinçli bir sadeleştirmedir; başlıca istisnalar:
+    - Berilyum ve bor neredeyse tümüyle kozmik ışınların daha ağır atomları parçalamasıyla oluşur; lityum ise yalnızca kısmen. Lityumun bir bölümü Büyük Patlama'dan kalmadır, bir bölümü de yıldızlardan gelir.
+    - Demirden ağır elementlerin kabaca yarısı (ör. stronsiyum, baryum, kurşun) patlamalarda değil, yaşlı dev yıldızların içinde yavaş nötron yakalamayla oluşur.
+    - Demirin ve komşularının büyük bölümü de uzaya süpernova patlamalarıyla saçılır.
 
 ## Teknik sapmalar
 

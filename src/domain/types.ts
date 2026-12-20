@@ -1,7 +1,7 @@
 import type { FamilyId } from '../data/families';
 import type { Phase } from '../data/elements';
 
-export type LensId = 'aileler' | 'hal' | 'kesif' | 'vucut' | 'isiyan' | 'insan-yapimi';
+export type LensId = 'aileler' | 'hal' | 'kesif' | 'vucut' | 'isiyan' | 'insan-yapimi' | 'dogum-yeri';
 export type WorkshopId = 'tablo' | 'atom' | 'molekul' | 'kazan' | 'sicaklik' | 'defter';
 
 export type Condition =

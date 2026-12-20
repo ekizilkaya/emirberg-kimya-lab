@@ -69,7 +69,7 @@ Notlar:
 
 | Kısayol | Atölye | Ne yapılır |
 |---|---|---|
-| `1` | Periyodik Tablo | 118 element, 6 gözlük, arama (`/`), ok tuşlarıyla gezinme, element kartları |
+| `1` | Periyodik Tablo | 118 element, 7 gözlük, arama (`/`), ok tuşlarıyla gezinme, element kartları |
 | `2` | Atom Kurucu | Proton/nötron/elektron sürükle ya da `P` `N` `E` (Shift ile çıkar, `R` sıfırla) |
 | `3` | Molekül Atölyesi | "Eller" modeliyle bağ kur; 27 tarif |
 | `4` | Tepkime Kazanı | 38 madde, 3 araç (ateş, elektrik, zaman), 45 tepkime |
