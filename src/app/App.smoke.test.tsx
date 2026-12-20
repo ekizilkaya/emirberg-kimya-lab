@@ -19,9 +19,13 @@ beforeAll(() => {
   HTMLCanvasElement.prototype.getContext = vi.fn().mockReturnValue(null) as never;
 });
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // Gecikmeli kayıt sonraki testin localStorage'ına yazmasın
+  const { flushSave } = await import('../state/persistence');
+  flushSave();
   localStorage.clear();
+  window.location.hash = '';
   vi.resetModules();
 });
 
@@ -45,6 +49,34 @@ describe('uygulama duman testi', () => {
     });
     expect(screen.getByRole('heading', { name: 'Karbon' })).toBeTruthy();
     expect(screen.getByText('Kurşun kalem ucunda, kömürde ve bütün canlılarda.')).toBeTruthy();
+  });
+
+  it('çok adımlı turdan sonra daha kısa turlu atölyeye geçince çökmez', async () => {
+    const save = { ...createSave('Emir'), tutorial: 'done' as const };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+    const { App } = await import('./App');
+    render(<App />);
+    fireEvent.click(screen.getByText('İleri'));
+    fireEvent.click(screen.getByText('İleri'));
+    fireEvent.click(screen.getByText('Tamam'));
+    await act(async () => {
+      fireEvent.click(screen.getByText('Defter'));
+    });
+    expect(await screen.findByText(/^Bulduğun her şey burada: elementler/)).toBeTruthy();
+    expect(screen.getByText('1/1')).toBeTruthy();
+  });
+
+  it('aynı atölyede yeniden oynatılan tur ilk adımdan başlar', async () => {
+    const save = { ...createSave('Emir'), tutorial: 'done' as const };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+    const { App } = await import('./App');
+    render(<App />);
+    fireEvent.click(screen.getByText('İleri'));
+    fireEvent.click(screen.getByText('İleri'));
+    fireEvent.click(screen.getByText('Tamam'));
+    fireEvent.click(screen.getByLabelText('Ayarlar'));
+    fireEvent.click(screen.getByText(/İpucu turlarını yeniden oynat/));
+    expect(screen.getByText('1/3')).toBeTruthy();
   });
 
   it('bozuk kayıtta çökmez ve temiz başlar', async () => {

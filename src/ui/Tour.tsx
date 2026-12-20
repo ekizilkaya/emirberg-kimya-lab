@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState } from 'react';
 import { tr } from '../i18n/tr';
 import { useStore } from '../state/store';
 import { Portal } from './Portal';
@@ -14,8 +14,6 @@ export function Tour({ id }: { id: string }) {
   const [rect, setRect] = useState<DOMRect | null>(null);
 
   const active = !seen && tutorial !== 'none' && steps.length > 0;
-
-  useEffect(() => setI(0), [id]);
 
   useLayoutEffect(() => {
     if (!active) return;
@@ -40,6 +38,7 @@ export function Tour({ id }: { id: string }) {
   if (!active) return null;
   const finish = () => {
     updateSave((s) => ({ ...s, toursSeen: [...s.toursSeen, id] }));
+    setI(0); // aynı atölyede yeniden oynatılırsa baştan başlasın
     // İlk turdan sonra Görev Panosu kısaca gösterilir (SPEC 5.5)
     if (id === 'tablo') setTimeout(() => useStore.getState().setQuestPanel(true), 400);
   };

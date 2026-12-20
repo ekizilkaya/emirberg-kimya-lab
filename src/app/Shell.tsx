@@ -134,7 +134,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {questOpen && <QuestPanel onClose={() => setQuestPanel(false)} />}
       </div>
       {settingsOpen && <SettingsModal onClose={() => setSettings(false)} />}
-      <Tour id={workshop} />
+      <Tour key={workshop} id={workshop} />
     </ScaledRoot>
   );
 }
